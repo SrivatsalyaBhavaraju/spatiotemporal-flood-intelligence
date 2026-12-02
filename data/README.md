@@ -31,7 +31,7 @@ git. If a script's output isn't showing up after a fresh run, check
 | Rainfall (daily cross-check) | IMD gridded 0.25° via `imdlib`/`imddaily` | P2.4 |
 | Satellite flood extent | Sentinel-1 GRD via Google Earth Engine | P2.5, P2.8 |
 | Satellite flood footprint (Chennai) | NRSC Bhuvan RISAT | P2.9 |
-| Land cover (optional) | ESA WorldCover 10m | P1.8 |
+| Land cover (optional) | ESA WorldCover 10m 2021 v200 (tile N12E078, CC-BY-4.0), AOI window read straight from the public COG -- `python src/ground_truth/fetch_worldcover.py` -> committed `data/raw/landcover/worldcover_2021.tif` (~130KB) | 2.4 |
 | Population + vulnerability proxies | Census 2011 PCA (ward level, Chennai + Kancheepuram), HH-08 latrine (town level), DataMeet pre-2011 ward boundaries -- `python src/optimizer/fetch_census.py` | 7.1 |
 
 Keep genuinely bulky/regenerable raw downloads out of git (see the table above) — but don't default to gitignoring everything under `data/raw/` just because it's a data folder. If a fetch script's output is small and Phase 2+ needs it, commit it: add a `!data/raw/<dir>/` negation if it's a new subfolder, or a specific `!data/raw/<dir>/<file>` negation if it's a `.tif`/`.tiff` (those are blanket-ignored separately, further down in `.gitignore`).
